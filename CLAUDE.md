@@ -11,8 +11,8 @@ when setup, deployment or project decisions change.
 
 Fork-specific facts that override the upstream notes below:
 - Deployment is **Dokploy** (Build Type = Dockerfile, `PORT=8080`, container port 8080, Auto Deploy on
-  push to `master`), not Google Cloud Run. The upstream `.github/workflows/deploy.yml` targets CBE's GCP
-  project and is not part of this fork's deployment.
+  push to `master`), not Google Cloud Run. The upstream Cloud Run workflow (`.github/workflows/deploy.yml`) was
+  removed from this fork on purpose — do not re-add it (watch for it when merging from upstream).
 - Use Python 3.12 locally (3.14 has no `numba`/`llvmlite` wheels yet); the Dockerfile uses `python:3.12-slim`.
 - Keep the GPL v2 `LICENSE` and the attribution (README, `CITATION.bib`) intact.
 - The user communicates in Turkish.
@@ -56,9 +56,7 @@ Versioning (uses `bumpversion`, configured in `.bumpversion.cfg` — bumps `pack
 bumpversion patch   # or minor / major
 ```
 
-Deployment is via Google Cloud Run, triggered automatically by GitHub Actions
-(`.github/workflows/deploy.yml`) on push to `master`. Manual deploy commands (with correct
-`gcloud` account set) are in `docs/contributing/contributing.md`.
+Upstream deploys via Google Cloud Run; this fork does not (see "This fork" above — Dokploy only).
 
 ## Architecture
 

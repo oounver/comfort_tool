@@ -96,6 +96,9 @@ Repo **public** olduğu için GitHub App/OAuth bağlamaya gerek kalmadı — do�
 
 Deploy sonrası **Deployments** sekmesinden build loglarını, **Logs** sekmesinden çalışma zamanı loglarını takip edilebiliyor. **Auto Deploy** açılırsa GitHub fork'una her push'ta otomatik yeniden deploy tetikleniyor (webhook GitHub repo ayarlarına eklenerek).
 
+### Google Cloud deploy iş akışı kaldırıldı
+Orijinal repodaki `.github/workflows/deploy.yml`, `master`'a her push'ta CBE'nin Google Cloud Run projesine deploy etmeye çalışıyordu. Fork'ta GCP anahtarları olmadığı için her seferinde başarısız oluyordu ve bize gerekmiyor (deploy yalnızca Dokploy ile). Bu yüzden dosya fork'tan silindi. Upstream'den merge yaparken geri gelirse tekrar silinmeli.
+
 ---
 
 ## 6. Faydalı Linkler

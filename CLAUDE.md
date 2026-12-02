@@ -2,6 +2,21 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## This fork (oounver/comfort_tool) — read first
+
+This repo is a fork of `CenterForTheBuiltEnvironment/comfort_tool`, self-hosted on a VPS via Dokploy.
+**Before starting any work, read `PROJECT_NOTES.md`** (in Turkish) — it is the running project context:
+local Windows setup, problems already solved, and the working Dokploy deployment config. Keep it updated
+when setup, deployment or project decisions change.
+
+Fork-specific facts that override the upstream notes below:
+- Deployment is **Dokploy** (Build Type = Dockerfile, `PORT=8080`, container port 8080, Auto Deploy on
+  push to `master`), not Google Cloud Run. The upstream `.github/workflows/deploy.yml` targets CBE's GCP
+  project and is not part of this fork's deployment.
+- Use Python 3.12 locally (3.14 has no `numba`/`llvmlite` wheels yet); the Dockerfile uses `python:3.12-slim`.
+- Keep the GPL v2 `LICENSE` and the attribution (README, `CITATION.bib`) intact.
+- The user communicates in Turkish.
+
 ## Project overview
 
 CBE Thermal Comfort Tool — a Flask web app that implements comfort model calculations and
